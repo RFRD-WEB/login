@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — Aplikasi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container" aria-labelledby="title">
+      <section class="brand">
+        <div
+          class="card"
+          style="background: transparent; box-shadow: none; padding: 0"
+        >
+          <div class="logo"><img src="LOGO RFRD PUTIH BIRU.png" /></div>
+          <h1 id="title">WELCOME TO RFRD DESIGN</h1>
+          <p>Silahkan daftar jika belum mempunyai akun.</p>
+          <ul style="margin-top: 16px; color: var(--muted)">
+            <li>Desain</li>
+            <li>Portofolio</li>
+            <li>Editing</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="card" aria-label="Form login">
+        <form id="loginForm" novalidate>
+          <div>
+            <label for="user">Email atau Username</label>
+            <input
+              id="user"
+              name="user"
+              type="text"
+              placeholder="contoh@domain.com atau username"
+              required
+              aria-describedby="userHelp"
+            />
+            <div id="userHelp" class="helper">
+              Masukkan email atau username kamu.
+            </div>
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                minlength="6"
+                placeholder="••••••••"
+                required
+                aria-describedby="pwdHelp"
+              />
+              <button
+                type="button"
+                id="togglePwd"
+                aria-label="Tampilkan password"
+              >
+                👁️
+              </button>
+            </div>
+            <div id="pwdHelp" class="helper">Minimal 6 karakter.</div>
+          </div>
+
+          <div class="row space">
+            <label class="row" style="gap: 8px"
+              ><input type="checkbox" id="remember" name="remember" />
+              <span class="helper">Ingat saya</span></label
+            >
+            <a href="#" class="forgot">Lupa password?</a>
+          </div>
+
+          <div>
+            <button class="btn btn-primary" type="submit">Masuk</button>
+          </div>
+
+          <div class="row" style="align-items: center">
+            <div style="flex: 1; height: 1px; background: #eef2ff"></div>
+            <div style="padding: 0 10px; color: var(--muted); font-size: 13px">
+              atau
+            </div>
+            <div style="flex: 1; height: 1px; background: #eef2ff"></div>
+          </div>
+
+          <div class="socials">
+            <button
+              class="btn btn-ghost"
+              type="button"
+              aria-label="Masuk dengan Google"
+            >
+              📧 Masuk dengan Google
+            </button>
+            <button
+              class="btn btn-ghost"
+              type="button"
+              aria-label="Masuk dengan GitHub"
+            >
+              🐙 Masuk dengan GitHub
+            </button>
+          </div>
+
+          <div style="margin-top: 8px; font-size: 13px; color: var(--muted)">
+            Belum punya akun?
+            <a
+              href="#"
+              style="
+                color: var(--accent);
+                text-decoration: none;
+                font-weight: 600;
+              "
+              >Daftar</a
+            >
+          </div>
+
+          <div
+            id="formError"
+            role="alert"
+            aria-live="polite"
+            class="error"
+            style="display: none; margin-top: 8px"
+          ></div>
+        </form>
+      </aside>
+    </main>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const user = document.getElementById("user");
+      const pwd = document.getElementById("password");
+      const toggle = document.getElementById("togglePwd");
+      const formError = document.getElementById("formError");
+
+      toggle.addEventListener("click", () => {
+        if (pwd.type === "password") {
+          pwd.type = "text";
+          toggle.textContent = "🙈";
+          toggle.setAttribute("aria-label", "Sembunyikan password");
+        } else {
+          pwd.type = "password";
+          toggle.textContent = "👁️";
+          toggle.setAttribute("aria-label", "Tampilkan password");
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formError.style.display = "none";
+        formError.textContent = "";
+
+        const usernameVal = user.value.trim();
+        const pwdVal = pwd.value;
+
+        if (!usernameVal) {
+          showError("Email atau username harus diisi.");
+          user.focus();
+          return;
+        }
+        if (pwdVal.length < 6) {
+          showError("Password minimal 6 karakter.");
+          pwd.focus();
+          return;
+        }
+
+        alert("Login berhasil (simulasi) — user: " + usernameVal);
+        form.reset();
+      });
+
+      function showError(msg) {
+        formError.style.display = "block";
+        formError.textContent = msg;
+      }
+    </script>
+  </body>
+</html>
